@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Membership Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💪 Gym Membership Manager</h1>
+            <p>Track and manage your gym members efficiently</p>
+        </div>
+
+        <div class="content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>Add New Member</h2>
+                <form id="memberForm">
+                    <div class="form-group">
+                        <label for="memberName">Member Name *</label>
+                        <input type="text" id="memberName" required placeholder="Enter full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberFees">Monthly Fees (₹) *</label>
+                        <input type="number" id="memberFees" required placeholder="Enter fees amount">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feesDuration">Fees Duration *</label>
+                        <select id="feesDuration" required>
+                            <option value="">Select duration</option>
+                            <option value="1">1 Month</option>
+                            <option value="2">2 Months</option>
+                            <option value="3">3 Months</option>
+                            <option value="6">6 Months</option>
+                            <option value="12">12 Months (1 Year)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startDate">Start Date *</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberAddress">Address *</label>
+                        <textarea id="memberAddress" required placeholder="Enter full address"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberPhone">Phone Number</label>
+                        <input type="tel" id="memberPhone" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberEmail">Email</label>
+                        <input type="email" id="memberEmail" placeholder="Enter email address">
+                    </div>
+
+                    <button type="submit" class="btn">Add Member</button>
+                </form>
+            </div>
+
+            <!-- Members List Section -->
+            <div class="members-section">
+                <h2>Members List</h2>
+
+                <!-- Statistics -->
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalMembers">0</div>
+                        <div class="stat-label">Total Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="expiringCount">0</div>
+                        <div class="stat-label">Expiring Soon</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="expiredCount">0</div>
+                        <div class="stat-label">Expired</div>
+                    </div>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="search-section">
+                    <input type="text" id="searchInput" placeholder="🔍 Search by name, phone, or email..." class="search-input">
+                    <select id="filterStatus" class="filter-select">
+                        <option value="all">All Members</option>
+                        <option value="active">Active Only</option>
+                        <option value="expiring">Expiring Soon</option>
+                        <option value="expired">Expired Only</option>
+                    </select>
+                </div>
+
+                <!-- Expired Members Alert -->
+                <div class="expired-members" id="expiredAlert">
+                    <h3>🚨 Expired Memberships</h3>
+                    <div id="expiredList"></div>
+                </div>
+
+                <!-- Expiring Soon Alert -->
+                <div class="alert-box" id="expiringAlert">
+                    <h3>⚠️ Expiring Soon (Within 7 Days)</h3>
+                    <div id="expiringList"></div>
+                </div>
+
+                <!-- All Members -->
+                <div id="membersList">
+                    <div class="no-members">No members added yet. Add your first member!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export/Import Section -->
+    <div class="container" style="margin-top: 20px;">
+        <div class="export-section">
+            <h3>📊 Data Management</h3>
+            <div class="button-group">
+                <button onclick="exportData()" class="btn-secondary">📥 Export Data</button>
+                <button onclick="document.getElementById('importFile').click()" class="btn-secondary">📤 Import Data</button>
+                <button onclick="clearAllData()" class="btn-danger">🗑️ Clear All Data</button>
+            </div>
+            <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
